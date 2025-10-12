@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "kqTFzAknNks=",
+  "success": true,
+  "projectFilePath": "/Users/totomcfrodo/Documents/GitHub/ECommerce/gateway/Gateway.csproj",
+  "expectedPackageFiles": [
+    "/Users/totomcfrodo/.nuget/packages/system.io.hashing/8.0.0/system.io.hashing.8.0.0.nupkg.sha512",
+    "/Users/totomcfrodo/.nuget/packages/yarp.reverseproxy/2.3.0/yarp.reverseproxy.2.3.0.nupkg.sha512"
+  ],
+  "logs": []
+}
