@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,6 +12,11 @@ public class Auth0Controller : ControllerBase
     [HttpGet("profile")]
     public IActionResult Profile()
     {
-        return Ok();
+        return Ok(new
+        {
+            User.Identity?.Name,
+            EmailAddress = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value,
+            ProfileImage = User.Claims.FirstOrDefault(c => c.Type == "picture")?.Value,
+        });
     }
 }
