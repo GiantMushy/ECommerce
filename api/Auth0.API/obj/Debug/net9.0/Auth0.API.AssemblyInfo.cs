@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Auth0.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f72aa0d4f2560188ed68f47d431cfc7e1af2c6ff")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c60931b206b155b7fe388b65f517549542985f54")]
 [assembly: System.Reflection.AssemblyProductAttribute("Auth0.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Auth0.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,96 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: ecommerce_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: ecommercedb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ecommerce_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  catalog_api:
+    build:
+      context: ./api/Catalog.API
+      dockerfile: Dockerfile
+    container_name: catalog_api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=catalogdb;Username=admin;Password=admin123
+    ports:
+      - "5001:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - ecommerce_network
+
+  orders_api:
+    build:
+      context: ./api/Orders.API
+      dockerfile: Dockerfile
+    container_name: orders_api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=ordersdb;Username=admin;Password=admin123
+    ports:
+      - "5002:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - ecommerce_network
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: api_gateway
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5000:8080"
+    depends_on:
+      - catalog_api
+      - orders_api
+    networks:
+      - ecommerce_network
+
+  web_app:
+    build:
+      context: ./ecommerce-web
+      dockerfile: Dockerfile
+    container_name: ecommerce_web
+    environment:
+      - AUTH0_SECRET=25dae9d10170383e9e16b698987034b4dbc9c2e3f9d857954e2cb517fba94fb8
+      - AUTH0_BASE_URL=http://localhost:3000
+      - AUTH0_ISSUER_BASE_URL=https://authorization-la3.eu.auth0.com/
+      - AUTH0_CLIENT_ID=sr1L03tbgwTjQhy0qjCIDWMZsNZrMKVl
+      - AUTH0_CLIENT_SECRET=kNcrimDKjrtlzbhFVOjqaRfyN9C0qqb7ayXDtirI2WNrh7LVEBp6yGTTTF8xyBdO
+      - AUTH0_AUDIENCE=https://ecom-api.dev.is
+      - AUTH0_SCOPE=openid profile email offline_access
+      - API_BASE_URL=http://gateway:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - gateway
+    networks:
+      - ecommerce_network
+
+volumes:
+  postgres_data:
+
+networks:
+  ecommerce_network:
+    driver: bridge

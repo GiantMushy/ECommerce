@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/totomcfrodo/Documents/GitHub/ECommerce/api/Auth0.API/Auth0.API.csproj": {}
+    "/home/onni2/code/2025vor/NET/ECommerce/api/Auth0.API/Auth0.API.csproj": {}
   },
   "projects": {
-    "/Users/totomcfrodo/Documents/GitHub/ECommerce/api/Auth0.API/Auth0.API.csproj": {
+    "/home/onni2/code/2025vor/NET/ECommerce/api/Auth0.API/Auth0.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/totomcfrodo/Documents/GitHub/ECommerce/api/Auth0.API/Auth0.API.csproj",
+        "projectUniqueName": "/home/onni2/code/2025vor/NET/ECommerce/api/Auth0.API/Auth0.API.csproj",
         "projectName": "Auth0.API",
-        "projectPath": "/Users/totomcfrodo/Documents/GitHub/ECommerce/api/Auth0.API/Auth0.API.csproj",
-        "packagesPath": "/Users/totomcfrodo/.nuget/packages/",
-        "outputPath": "/Users/totomcfrodo/Documents/GitHub/ECommerce/api/Auth0.API/obj/",
+        "projectPath": "/home/onni2/code/2025vor/NET/ECommerce/api/Auth0.API/Auth0.API.csproj",
+        "packagesPath": "/home/onni2/.nuget/packages/",
+        "outputPath": "/home/onni2/code/2025vor/NET/ECommerce/api/Auth0.API/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/totomcfrodo/.nuget/NuGet/NuGet.Config"
+          "/home/onni2/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -38,7 +38,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net9.0": {
@@ -72,6 +72,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[9.0.9, 9.0.9]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -80,7 +86,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.305/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.110/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
